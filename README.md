@@ -2,7 +2,9 @@
 
 The [Hexagon paper](https://hexagonmath.org/2612.03158) outlines the proof. Its links lead to the [proof guide](PROOF.md), where you can follow each step to the Lean source.
 
-The [current build](#build-and-check) uses Lean 4.35.0-rc2 and is prepared for the [Palomar registry](https://palomar-registry.org). The [Lean 4.34.1 build described on page 3](#reproducing-the-paper) remains available. Both versions prove the [same four results](PROOF.md#main-results).
+[Palomar independently verified the Lean proofs of all four theorems](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000185&version=1) at commit [`519a5cc`](https://github.com/maresb/degree-three-ramakrishnan/tree/519a5cc559930a0b5748609a90c366cbbbf5c9a2). Both Lean’s kernel and con-ron accepted the proofs.
+
+The [current build](#build-and-check) uses Lean 4.35.0-rc2. The [Lean 4.34.1 build described on page 3](#reproducing-the-paper) remains available. Both versions prove the [same four results](PROOF.md#main-results).
 
 Let $K$ be an algebraic extension of $\mathbb Q$ and $s\colon K\hookrightarrow\mathbb C$ an embedding. The Rogers dilogarithm gives a regulator $`\mathcal R_s\colon \mathcal B(K)_{\mathbb Q}\to \mathbb C/\mathbb Q`$ on the rational Bloch group of $K$. [Challenge.lean](Challenge.lean) defines these objects from Mathlib and states four theorems. [Solution.lean](Solution.lean) proves them.
 
@@ -96,8 +98,8 @@ a dedicated 32 GiB memory limit.
 This container denied bubblewrap permission to mount `/proc`. The local test compiled
 the Challenge separately against Lean and the pinned Mathlib dependencies and ran
 Comparator with `--inadvisably-no-sandbox` on precomputed exports. Both exports
-matched the clean build byte for byte. The [full sandboxed preflight](https://submit.palomar-registry.org/llms.txt)
-remains a separate check before submission.
+matched the clean build byte for byte. The comparator also passed in
+[Palomar’s sandboxed verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50182667061).
 
 ## Reproducing the paper
 
